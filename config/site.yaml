@@ -726,7 +726,7 @@ comment:
 # -----------------------------------------------------------------------------
 analytics:
   umami:
-    enabled: true
+    enabled: false # 未部署 Umami 服务，关闭以避免请求不存在的域名
     id: your-umami-id
     endpoint: https://stats.example.com
     # statistics_display:
