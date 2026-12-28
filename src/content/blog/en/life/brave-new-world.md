@@ -1,53 +1,53 @@
 ---
-title: 美丽新世界
+title: Brave New World
 link: brave-new-world
-sticky: true
+sticky: false
 catalog: true
 lang: en
-date: 2025-11-17T15:30:00.000Z
+date: 2026-03-04 15:30:00
 tags:
-  - 读书笔记
-  - 社会观察
+  - Reading Notes
+  - Social Observation
 categories:
-  - 随笔
+  - Essay
 ---
 
-起初阅读前面对于这个"美丽新世界"构成的时候我并没有感觉到任何美丽，有的只有反感，这里的人们丧失自由，被制约，几乎人生的一切都被安排好，无法改变的人种歧视与阶级的固化，许多错误的观念从小就被根植在记忆深处，想法都是受到操纵的。
+At first, when I read the early descriptions of how this "Brave New World" was constructed, I felt nothing beautiful at all — only revulsion. The people here have lost their freedom and are conditioned; almost everything in their lives has been arranged for them. The discrimination between castes and the rigidity of class cannot be changed, and many wrong ideas were planted deep in their memories from childhood, so that even their thoughts are manipulated.
 
-"到最后，孩童的心灵就是这些暗示，暗示的总和就是孩童的心灵。而且不只是孩童的心灵，成人的心灵也是 —— 一辈子都是。下判断、产生欲望、做决定的那个心灵 —— 就由这些暗示构成。但这所有暗示都是我们的暗示！"
+"In the end, the child's mind is these suggestions, and the sum of the suggestions is the child's mind. And not the child's mind only. The adult's mind too — all his life long. The mind that judges and desires and decides — made up of these suggestions. But all these suggestions are our suggestions!"
 
-这哪里美丽了，这简直是地狱。
+How is any of this beautiful? This is hell.
 
-但是读到后面，我开始动摇了。在这里的人只需要舒适就可以了，无需遭受病痛的折磨，每个人之间都彼此相属也就因此不会因为孤单而痛苦，甚至不需要思考，顺从周围的人以及大脑中已经调整好的暗示去做就好了。即便遇到不如意的事情，还有索麻来将他们从痛苦的当下逃离。
+But as I read on, I began to waver. The people here only need comfort. They do not have to endure the torment of illness; everyone belongs to everyone else, so no one suffers from loneliness. They do not even need to think — they simply follow the people around them and the suggestions already tuned into their minds. And if something unpleasant does come along, there is soma to carry them away from the painful present.
 
-因为我们的世界跟奥瑟罗的世界不同了。你无法不用钢铁来制造福利佛 —— 而没有不稳定的社会，你也不可能创造出悲剧。这个世界现在稳定了。人人都很快乐，他们得到他们想要的东西，而他们永远不会想要他们得不到的。他们很富裕，他们很安全，他们从不生病，他们不怕死，他们幸福地不知何谓激情与老迈，他们没有母亲或父亲的折磨，他们没有妻子、孩子或爱人可以激起强烈的感觉，他们被制约得这么厉害，以至于他们实际上忍不住要表现出他们应有的行为。而要是有任何事情出了错，还有索麻。
+"Because our world is not the same as Othello's world. You can't make tragedies without social instability. The world's stable now. People are happy; they get what they want, and they never want what they can't get. They're well off; they're safe; they're never ill; they're not afraid of death; they're blissfully ignorant of passion and old age; they're plagued with no mothers or fathers; they've got no wives, or children, or lovers to feel strongly about; they're so conditioned that they practically can't help behaving as they ought to behave. And if anything should go wrong, there's soma."
 
-而上面提到的丧失自由，被歧视，阶级固化等内容，对于"劣等"的人种自身来说并不是什么问题，他们也从来没有觉得这是什么问题。这里的人们也并非丧失了所有的自由，他们有着局限于新世界法则的自由，对于他们来说这样就可以了。所有的消息渠道都不会让他们了解一切的真相，只要他们不了解，继续蒙在鼓里，那么就不会感到任何痛苦。
+As for the loss of freedom, the discrimination, and the frozen class system mentioned above — for the "inferior" castes themselves these are not problems at all; they have never once regarded them as problems. Nor have the people here lost all freedom: they have the freedom that the laws of the New World allow, and for them that is enough. No channel of information will ever let them learn the whole truth. As long as they do not know, as long as they stay in the dark, they will feel no pain.
 
-对他们而言，他们不是牺牲品，他们是最没有抗拒能力的品系。他的制约已经铺好他该沿着哪条铁轨前进。他无法克制自己不这样做，他注定如此。
+For them, they are not victims; they are the strains with the least capacity for resistance. Their conditioning has already laid down the rails they are meant to travel. They cannot help themselves from doing so; that is their destiny.
 
-遭受痛苦与折磨的我无法否认自己读到这里产生了对这种环境的向往，尽管有最初那么多令人反感的描述，尽管明知代价是失去自我、放弃真正的自由、放弃崇高的精神，但这里的人不需要承受痛苦，只需要舒适就可以了。这样撒手不管是很轻松，我想大多数人也都是更倾向于这样的选择，不去产生改变。
+Suffering and torment as I was, I cannot deny that by this point in the book I felt a longing for such an environment. Despite all the repulsive descriptions at the beginning, despite knowing full well that the price is the loss of the self, the abandonment of true freedom, the abandonment of any lofty spirit — the people here do not need to endure pain, they only need comfort. Letting go like that is so easy, and I think most people would lean toward such a choice as well, and never try to change anything.
 
-如果身为当局者的话很难对这些问题进行讨论与判断，想法会受到世界本身的限制，如果我是那个世界中的一员，那么我大概率也是会和大多数人一样认为所谓真正的自由、痛苦都很荒谬。接下来还是回到旁观者的上帝视角来看待这一切。以上提到的内容在新世界中是完全对立的：是选择要自我、自由与痛苦，还是舒适和快乐。
+If you are inside the system, it is very hard to discuss or judge these questions, because your thinking is limited by that world itself. If I were a member of that world, I would most likely be like most people there and consider so-called true freedom and pain absurd. So let us return to the God's-eye view of the outsider. The things mentioned above are in complete opposition in the New World: do you choose the self, freedom and pain, or comfort and happiness?
 
-如管制官所说：
+As the Controller says:
 
-强调的重点从真理与美转移到舒适与快乐。
+The emphasis was shifted from truth and beauty to comfort and happiness.
 
-普遍的快乐，让轮子稳定地转动下去，真理与美却做不到。
+Universal happiness keeps the wheels steadily turning; truth and beauty can't.
 
-新的世界也是如此形成的。追求真理与美是不可能舒适与快乐的，真理与美来自于经历苦难，破坏性的变化。这让我想起加缪的《快乐的死》中提到的观点，高质量的幸福需要通过痛苦体现。同时在管制官和野人的对话中屡次出现莎士比亚的作品，其作品以悲剧美而闻名，也是一个很好的例子。沉溺在舒适与快乐之中无法寻求到真理，每种科学的发现都有潜在的破坏性，而要突破这种破坏性并不会使得舒适与破坏性。在舒适和快乐中也无法体现出人性的美，罗翔老师举过一个例子。
+That is how the new world came into being as well. The pursuit of truth and beauty can never be comfortable or happy; truth and beauty come from undergoing suffering and destructive change. This reminds me of the idea in Camus's *A Happy Death*, that high-quality happiness has to be expressed through pain. At the same time, Shakespeare's works appear again and again in the dialogue between the Controller and the Savage; his works are famous for their tragic beauty, which is also a good example. Wallowing in comfort and happiness, one cannot seek truth. Every scientific discovery is potentially destructive, and breaking through that destructiveness does not turn comfort into destructiveness. Nor can human beauty manifest itself in comfort and happiness. Teacher Luo Xiang gave an example.
 
-如果现在有一个小黄书，郭德纲相声，一个莎士比亚，三者都会给你带来一些快乐。但是你即便真诚的认为小黄书给你带来了愉悦，郭德纲的相声给你带来了快乐，但只能留一本书，你留哪本书？莎士比亚。这个故事告诉我们，越能体现人性尊严的快乐，越是一种最大的快乐，因为它跟人的尊严有关。
+Suppose right now there is a pornographic book, a Guo Degang crosstalk routine, and a volume of Shakespeare — all three will bring you some pleasure. But even if you sincerely believe that the pornographic book delights you and that Guo Degang's crosstalk makes you happy, if you could keep only one book, which would you keep? Shakespeare. This story tells us that the more a pleasure embodies human dignity, the greater it is, because it has to do with human dignity.
 
-对于"新世界"来说，他们无法得知这一切，大部分人也没有选择的权利。对于现实社会来说，我们完全可以了解到这一切，并且两者都选择，只是或多或少罢了。还是如罗翔老师所说：
+For the "New World", they cannot know any of this, and most of them have no right to choose. For real society, we are fully able to understand all of this and to choose both — only in different proportions. Again, as Teacher Luo Xiang says:
 
-我读莎士比亚并不妨碍我听郭德纲的相声，但是如果你的眼目永远只关心地下，你永远不知道向上看有多么快乐。
+Reading Shakespeare does not stop me from listening to Guo Degang's crosstalk, but if your eyes are forever fixed on the ground, you will never know how joyful it is to look upward.
 
-不过我们现在所处的"小小世界"，在许多方面已经有了这样的影子，逐渐开始失去了选择的权利。从想法来说，所谓人们的想法就是来自所处的环境、所处的社会、所接触到的地域文化，这让我想到了某些洗脑的宣传，以及不断试图阻挡人们看到真相的，某个大家都很熟知的地方。既然你无法得知真相与其他答案，面前只有一个选项，那么你很大概率不会去考虑这个选项的对与错。除此之外，我还想到了昨天和朋友聊天的时候他提到的"异化"一词：
+Still, the "little world" we live in today already shows shadows of this in many respects, and is gradually beginning to lose the right to choose. As for thoughts — people's thoughts come from the environment they live in, the society they belong to, and the regional culture they come into contact with. This reminds me of certain brainwashing propaganda, and of a certain place everyone knows well that keeps trying to stop people from seeing the truth. If you cannot learn the truth or any other answer, and there is only one option in front of you, then you very likely will not consider whether that option is right or wrong. Besides that, I also thought of a word a friend mentioned when we were chatting yesterday: "alienation".
 
-所谓的「自由而来的不自由」。你有一定的自由分工、自由迁徙的能力，但是正是由于深度的投入到了某个社会分工内而被困在了这个环境下的「不自由」。
+The so-called "unfreedom that comes from freedom". You have a certain freedom to divide your labor and to move about, but precisely because you have invested yourself deeply in some social division of labor, you are trapped in the "unfreedom" of that environment.
 
-这个"世界"的人们都是如此，渐渐开始失去了部分的自由，而这份不自由也正是由所处的这个"世界"所造成的。大部分人像阿尔法一样遵循着一直以来的"睡眠教学法"，有的人们像伯纳德一样略微窥探到了一些，有的人像管制官一样看到了全部，即便看到了一切，但我们仍然是被禁锢着，只是所在的"瓶子"或许没有那么小但是不知道哪一天这个瓶子可能会缩到非常小，我想这也正是作者所担忧的事情，担心人们连自己选择一切的权利都失去了，担心人们人生的一切都是被安排的。
+Everyone in this "world" is like that: they gradually begin to lose part of their freedom, and this unfreedom is precisely created by the "world" they live in. Most people, like Alpha, follow the "hypnopaedia" that has always been there; some, like Bernard, glimpse a little of it; some, like the Controller, see all of it. Even when we see everything, we are still imprisoned — only the "bottle" we are in may not be that small, though one day it may shrink to something very small indeed. I think this is exactly what the author worried about: that people would lose even the right to choose everything for themselves, that everything in their lives would be arranged.
 
-这样的世界我无法断言好还是坏。如果选择经历苦难，那么你要具备面对苦难的能力，你要不断的经历痛苦以及发现真理与美。如果你选择舒适与快乐，那么你将放弃自我，放弃自由。管制官与"野人"的选择则是非常强烈的对比，两者在得知了一切并且有选择权的情况下，一个选择了前者，另一个选择了后者。不论选择哪一个，其实都要付出代价。在这样的世界，绝大部分人其实是没有选择的权利的，但是在现实世界中绝大部分人依然有选择的权利，如果只能在这两者之间选择，你是要成为野人，还是管制官呢？
+I cannot say whether such a world is good or bad. If you choose to undergo suffering, then you must have the capacity to face it; you must constantly endure pain and discover truth and beauty. If you choose comfort and happiness, then you will give up the self and give up freedom. The choice between the Controller and the "Savage" is an extremely sharp contrast: both know everything and both have the right to choose, yet one chooses the former and the other chooses the latter. Whichever you choose, a price must be paid. In such a world, the vast majority of people actually have no right to choose; but in the real world, the vast majority still do. If you could only choose between these two, would you become the Savage, or the Controller?
