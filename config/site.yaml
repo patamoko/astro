@@ -15,11 +15,12 @@ site:
   alternate: Alex # 网站英文名称 用于页脚、Logo、@ handle 等
   subtitle: # 网站副标题
   name: 面包 # 作者名称 - 请修改为你的名字
+  description: 面包の个人博客 # 网站描述
   avatar: /img/effects/avatar.jpg # 网站头像
-  showLogo: false # 是否显示 Logo
+  showLogo: false # 是否显示图形 Logo；默认显示站点名称，启用后可替换 src/assets/svg/logo.svg
   author: 面包 # 作者名称 - 请修改为你的名字
   url: https://mianbao.chat # 站点 URL 用于 RSS 和 SEO
-  defaultOgImage: /img/avatar.png # 默认 Open Graph 图片
+  defaultOgImage: /img/effects/avatar.jpg # 默认 Open Graph 图片
   startYear: 2025 # 建站年份
   timezone: Asia/Shanghai # 时区配置 (IANA 格式)，用于日期显示和处理
   keywords: # SEO 关键词 (全局)
@@ -34,6 +35,12 @@ site:
   # Enable slug transliteration (converts CJK characters to pinyin/romaji)
   # Note: enabling this will break existing CJK URLs. Run `pnpm save-slugs` first to save old slugs into frontmatter.link
   # enableSlugTransliteration: true
+
+# 可选：在全站页脚声明原创博文正文的默认许可。
+# articleLicense:
+#   enabled: true
+#   name: CC BY-NC-ND 4.0
+#   url: https://creativecommons.org/licenses/by-nc-nd/4.0/
 
 # =============================================================================
 # Internationalization (i18n)
@@ -54,6 +61,8 @@ i18n:
       # enabled: false  # 内容存在但暂时禁用（保留内容但不生成路由）
     - code: ja
       label: 日本語
+    - code: ko
+      label: 한국어
 
 # =============================================================================
 # Category Map
@@ -68,6 +77,8 @@ categoryMap:
   周刊: weekly
   # Secondary categories (for nested paths)
   前端: front-end
+  CSS: css
+  番剧: anime
   # Add more as needed:
   # 书摘: reading
   # 后端: back-end
@@ -125,6 +136,9 @@ featuredSeries:
     label: 我的周刊 # 简短名称
     fullName: 我的技术周刊 # 完整名称
     description: | # 支持多行 Markdown
+      这是周刊/系列文章功能的示例配置。
+      你可以用它来发布定期更新的系列内容，如技术周刊、读书笔记系列等。
+      设置 enabled: false 可以关闭此功能。
     cover: /img/weekly_header.webp # 系列页面头图
     enabled: true # 启用此系列
     icon: ri:newspaper-line # 导航图标
@@ -152,16 +166,17 @@ featuredSeries:
 #   icon: Iconify 图标标识，格式为 "集合:图标名"
 #         图标查询：https://icon-sets.iconify.design/ri/
 #   color: (可选) 图标颜色，十六进制格式如 '#191717'
+#   qrPreview: (可选) 悬停或用键盘聚焦图标时预览 url 指向的二维码图片
 # -----------------------------------------------------------------------------
 # 添加新平台：复制现有配置块，修改键名和各字段值即可
 # -----------------------------------------------------------------------------
 social:
   bilibili:
-    url: https://space.bilibili.com/416065239?spm_id_from=333.1007.0.0# 替换为你的 Bilibili 链接
+    url: https://space.bilibili.com/416065239 # 替换为你的 Bilibili 链接
     icon: ri:bilibili-fill # Remix Icon 的 Bilibili 图标
     color: '#da708a' # (可选) 图标颜色
   email:
-    url: https://wx.mail.qq.com/home/index?sid=zVN0YowcaTguvnZoAMNITQAA#/list/1/1 # 替换为你的邮箱，需加 mailto: 前缀
+    url: mailto:3284016211@qq.com # 替换为你的邮箱，需加 mailto: 前缀
     icon: ri:mail-line
     color: '#55acd5'
   rss:
@@ -171,6 +186,12 @@ social:
   # -------------------------------------------------------------------------
   # 以下是更多可选的社交平台配置示例，取消注释并修改即可启用：
   # -------------------------------------------------------------------------
+  # 微信示例：先把自己的二维码保存为 public/img/wechat-qr.png。
+  # wechat:
+  #   url: /img/wechat-qr.png
+  #   icon: ri:wechat-fill
+  #   color: '#0f874a'
+  #   qrPreview: true
   # twitter:
   #   url: https://x.com/your-handle
   #   icon: ri:twitter-fill
@@ -204,7 +225,12 @@ social:
 #   - owner: 站长昵称
 #   - desc: 站点描述/简介
 #   - image: 头像图片 URL
-#   - color: (可选) 卡片背景色，十六进制格式
+#   - color: (可选) 主题色，十六进制格式；显示在头像外圈和悬停效果上
+#   - group: (可选) 所属分组的 id；未填写或找不到分组时归入「未分组」
+# groups: (可选) 友链分组，按配置顺序展示；不配置则为平铺列表
+#   - id: 分组标识，供友链的 group 引用（唯一）
+#   - title: 分组标题
+#   - description: (可选) 分组说明
 # -----------------------------------------------------------------------------
 friends:
   intro:
@@ -219,11 +245,11 @@ friends:
         desc: 站点简介 # 站点简介
         image: https://your-blog.com/avatar.jpg # 头像链接
         color: "#ffc0cb" # 主题色（可选）
-  data: # 友链列表
+  data: # 友链列表；同组内按这里的顺序展示
     - site: 笨笨
       url: https://xueres.tech
       owner: 好兄弟
-      desc: 哈尔滨工业大学/ 土木工程
+      desc: 哈尔滨工业大学 / 土木工程
       image: /img/effects/acter.jpg
       color: '#ed788b'
 
@@ -332,6 +358,159 @@ content:
   enableEncryptedBlock: true    # :::encrypted{password="..."} 加密内容块
 
 # =============================================================================
+# Motion
+# 动效配置 - 站点默认动效强度与樱花特效
+# =============================================================================
+# 字段说明：
+#   level: 访客未手动选择时的默认动效强度，访客可在右下角「设置 → 通用 → 动效强度」中覆盖
+#     lively  灵动：页面入场编排、滚动浮现（含正文）、共享元素过渡、樱花特效
+#     subtle  克制：保留入场与过渡，正文不做滚动浮现，不播放樱花特效
+#     reduced 减弱：关闭装饰性动效，只保留必要的交互反馈
+#   heroPetals: 头图樱花飘落（仅 lively 档生效）
+#   clickBurst: 点击按钮、链接等可交互元素时迸出花瓣（仅 lively 档生效）
+# 系统开启「减少动态效果」(prefers-reduced-motion) 时，始终按 reduced 处理
+# -----------------------------------------------------------------------------
+motion:
+  level: lively
+  heroPetals: true
+  clickBurst: true
+
+# =============================================================================
+# Moments Archive (optional)
+# 碎碎念动态归档 - 默认关闭；启用时还需配置 KOHARU_SUITE_URL 和 dynamic Docker target
+# =============================================================================
+moments:
+  enabled: false
+  path: moments # 支持嵌套路径，例如 life/moments；不要添加首尾斜线
+  title: 碎碎念
+  description: 记录频道中的日常消息
+  # ogImage: /img/moments-og.png
+  # pathAliases:
+  #   - telegram
+  # channels: # 可省略；省略时按 suite 返回结果展示所有公开频道
+  #   - id: 550e8400-e29b-41d4-a716-446655440000
+  #     slug: daily
+  #     title: 日常
+  #     primary: true
+  #     hidden: false
+  #     ogImage: /img/daily-og.png
+  #     aliases:
+  #       - old-daily
+
+# =============================================================================
+# Writing Room
+# 写作室 - 默认关闭，开启后生成 /editor/ 和 /editor/preview/，并显示已有导航入口
+# 使用本地 CMS 编辑文章时也需要开启；修改后重启开发服务器或重新构建
+# =============================================================================
+editor:
+  enabled: true
+
+# =============================================================================
+# Colophon (落款)
+# 文章落款 - 为文章标注创作方式、阅读提示等，字典在这里定义，文章 frontmatter 引用
+# =============================================================================
+# 用法（文章 frontmatter）：
+#   colophon: [ai-cowrite, spoiler]
+#   colophon:
+#     - ai-cowrite
+#     - { id: spoiler, note: 含《我推的孩子》第二季剧透 }   # note：本篇自己的补充说明
+#     - { icon: fa6-solid:cat, label: 猫猫审阅过 }          # 一次性标记，不进字典
+# 字段说明：
+#   groups.<id>.label: 分组名称（显示在文末落款）
+#   groups.<id>.exclusive: 是否互斥，互斥组一篇文章只能选一个（默认 false）
+#   groups.<id>.placement / marks.<id>.placement: 显示位置，可多选（标记优先，其次分组，默认 [meta, seal]）
+#     meta   封面信息行（字数、阅读时长旁）
+#     banner 正文前的提示条
+#     seal   文末落款
+#     card   文章列表卡片上的小图标
+#   marks.<id>.icon: Iconify 图标，限 ri / fa6-solid / fa6-regular / gg 四套（见 src/lib/config/icon-sets.ts）
+#   marks.<id>.tone: muted（默认）| accent | warn
+#   defaults: 默认标记，文章没有该组的标记时自动补上（每组最多一个）；文章写 colophon: [] 可不显示任何标记
+# 多语言：在 config/i18n-content.yaml 的 <locale>.colophon 下覆盖 groups / marks 文案
+# 删除整个 colophon 段落即可关闭此功能
+# -----------------------------------------------------------------------------
+colophon:
+  enabled: true
+  defaults: [handwritten] # 没写执笔的文章默认显示「手写」
+  groups:
+    authorship:
+      label: 执笔
+      exclusive: true
+      placement: [meta, seal, card]
+    notice:
+      label: 阅读提示
+      placement: [meta, banner]
+    # ai:
+    #   label: AI 参与
+    #   placement: [seal]
+    # art:
+    #   label: 图像
+    #   placement: [seal]
+    # status:
+    #   label: 文章状态
+    #   placement: [meta, seal]
+    # mood:
+    #   label: 写作时
+    #   placement: [seal]
+  marks:
+    handwritten:
+      group: authorship
+      icon: ri:quill-pen-line
+      label: 手写
+      description: 每个字都是我自己敲的。
+    ai-cowrite:
+      group: authorship
+      icon: ri:sparkling-2-line
+      label: 与 AI 合写
+      description: 我主笔，AI 帮我理思路、换说法。
+    ai-lead:
+      group: authorship
+      icon: ri:sparkling-2-fill
+      label: AI 主笔
+      description: 正文主要由 AI 起草，我负责挑选和改写。
+    spoiler:
+      group: notice
+      icon: ri:eye-off-line
+      label: 含剧透
+      description: 涉及作品后续剧情，还没看完的话可以先收藏。
+      tone: warn
+    outdated:
+      group: notice
+      icon: ri:hourglass-line
+      label: 可能已过时
+      description: 写得比较早，文中的版本和做法可能已经变了。
+      tone: warn
+    # ai-idea: { group: ai, icon: ri:lightbulb-flash-line, label: 构思, description: 和 AI 聊过选题与结构。 }
+    # ai-polish: { group: ai, icon: ri:magic-line, label: 润色, description: AI 帮忙改过措辞和错字。 }
+    # ai-code: { group: ai, icon: ri:code-s-slash-line, label: 代码, description: 示例代码有 AI 参与编写。 }
+    # ai-translate: { group: ai, icon: ri:translate-2, label: 翻译, description: 译文由 AI 初译，我校对过。 }
+    # self-drawn: { group: art, icon: ri:brush-line, label: 自己画的, description: 文中插图是我自己画的。 }
+    # photo: { group: art, icon: ri:camera-3-line, label: 自己拍的, description: 照片都是我自己拍的。 }
+    # ai-art: { group: art, icon: ri:image-ai-line, label: AI 配图, description: 文中有 AI 生成或协作绘制的图。 }
+    # ongoing: { group: status, icon: ri:refresh-line, label: 持续更新, description: 这篇会不定期补充。 }
+    # wip: { group: status, icon: ri:seedling-line, label: 未完待续, description: 坑还没填完，后面会接着写。 }
+    # late-night: { group: mood, icon: ri:moon-clear-line, label: 深夜写的 }
+    # one-sitting: { group: mood, icon: ri:cup-line, label: 一口气写完 }
+
+# =============================================================================
+# Post Actions
+# 文章操作 - 面包屑右侧的「复制 Markdown」按钮组
+# =============================================================================
+# 字段说明：
+#   copyMarkdown: 复制全文 Markdown（含 frontmatter）
+#   downloadMarkdown: 下载 .md 文件
+#   openInEditor: 在写作室打开，需要 editor.enabled
+#     off      不显示
+#     dev      仅本地开发服务器显示
+#     everyone 所有访客可见，访客打开的是一份浏览器草稿副本，不会改动博客
+# 加密文章（password）不提供原文，也不显示这些按钮
+# -----------------------------------------------------------------------------
+postActions:
+  copyMarkdown: true
+  downloadMarkdown: true
+  openInEditor: everyone
+
+# =============================================================================
 # Navigation Routes
 # 导航菜单配置 - 定义顶部导航栏的菜单项
 # =============================================================================
@@ -356,6 +535,9 @@ navigation:
     nameKey: nav.weekly
     path: /weekly
     icon: ri:newspaper-line
+  # Optional explicit Moments position. When omitted, enabled Moments is inserted after Archives.
+  # - feature: moments
+  #   icon: ri:chat-smile-3-fill
   - name: 文章 # 有子菜单时，path 可省略
     nameKey: nav.posts
     icon: ri:quill-pen-ai-fill
@@ -384,6 +566,10 @@ navigation:
     nameKey: nav.music
     path: /music
     icon: ri:music-2-fill
+  - name: 写作室
+    path: /editor
+    localeIndependent: true
+    icon: ri:edit-box-line
 
 # =============================================================================
 # Christmas/Seasonal Features
@@ -463,7 +649,7 @@ navigation:
 #     recaptchaV3Key: reCAPTCHA v3 Key (可选)
 #     turnstileKey: Cloudflare Turnstile Key (可选)
 #     locale: 自定义语言显示 (可选)
-  # twikoo:
+  # twikoo: (需搭配 Twikoo 2.x 服务端，Node.js 20+，前后端大版本需保持一致)
     # envId: # Twikoo 环境 ID (腾讯云) 或 Vercel 环境地址 (必填)
     # region: # 环境地域，默认为 ap-shanghai
     # path: # 用于区分不同文章的自定义 js 路径，如果您的文章路径不是 location.pathname，需传此参数
@@ -521,7 +707,7 @@ comment:
   #   # turnstileKey: ''               # Cloudflare Turnstile Key (可选)
   #   # locale:                        # 自定义语言显示 (可选)
   #   #   placeholder: '请留言...'      # 自定义输入框占位文本
-  twikoo:
+  twikoo: # 需搭配 Twikoo 2.x 服务端 (Node.js 20+)，前后端大版本需保持一致
     envId: https://your-twikoo.vercel.app  # Twikoo 环境 ID (腾讯云) 或 Vercel 环境地址 (必填)
     # region: ap-shanghai              # 环境地域，默认为 ap-shanghai
     # path: location.pathname          # 用于区分不同文章的自定义 js 路径
