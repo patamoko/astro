@@ -1,0 +1,7 @@
+# 合并策略：
+#   pnpm-lock.yaml —— 永远取上游（本地不手改依赖），避免每次升级都冲突。
+#     需要先在本机执行一次：git config merge.ours.driver true
+#   config/site.yaml —— 冲突时输出三方对比（diff3），便于只覆盖个人身份键。
+#   src/content/blog/** —— 文章冲突交给 koharu update 自动保留本地版本，不做特殊处理。
+pnpm-lock.yaml merge=ours
+config/site.yaml merge=diff3
