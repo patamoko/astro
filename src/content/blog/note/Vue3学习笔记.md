@@ -3758,11 +3758,11 @@ export default {
 </script>
 ```
 
-# <span style="color: #1f2937;">17.单文件组件 <script setup></span>
+# <span style="color: #1f2937;">17.单文件组件 `<script setup>`</span>
 
-> 在 <script> 代码块上添加 setup 属性，里面的代码会被编译成组件 setup() 函数的内容
+> 在 `<script>` 代码块上添加 setup 属性，里面的代码会被编译成组件 setup() 函数的内容
 
-当使用 <script setup> 的时候，任何在 <script setup> 声明的顶层的绑定 (包括变量，函数声明，以及 import 导入的内容) 都能在模板中直接使用：
+当使用 `<script setup>` 的时候，任何在 `<script setup>` 声明的顶层的绑定 (包括变量，函数声明，以及 import 导入的内容) 都能在模板中直接使用：
 
 ```vue
 <template>
@@ -3799,7 +3799,7 @@ const ageInc = () => {
 
 ## <span style="color: pink;">2.自动注册子组件</span>
 
-<script setup> 范围里的值也能被直接作为自定义组件的标签名使用：
+`<script setup>` 范围里的值也能被直接作为自定义组件的标签名使用：
 
 ```vue
 <script setup>
@@ -3815,7 +3815,7 @@ import MyComponent from './MyComponent.vue'
 
 > 由于组件是通过变量引用而不是基于字符串组件名注册的，
 >
-> 在 <script setup> 中要使用动态组件的时候，应该使用动态的 :is 来绑定
+> 在 `<script setup>` 中要使用动态组件的时候，应该使用动态的 :is 来绑定
 
 ```vue
 <template>
@@ -4054,7 +4054,7 @@ export default {
 </script>
 ```
 
-> 但是子组件是<script setup>时，父组件直接调用就会提示方法未定义。官网有这么一句话：使用 <script setup> 的组件是默认关闭的，也即通过模板 ref 或者 $parent 链获取到的组件的公开实例，不会暴露任何在 <script setup> 中声明的绑定。因此，父组件是不能直接访问子组件的方法。需要子组件手动的抛出才行。
+> 但是子组件是`<script setup>`时，父组件直接调用就会提示方法未定义。官网有这么一句话：使用 `<script setup>` 的组件是默认关闭的，也即通过模板 ref 或者 $parent 链获取到的组件的公开实例，不会暴露任何在 `<script setup>` 中声明的绑定。因此，父组件是不能直接访问子组件的方法。需要子组件手动的抛出才行。
 
 此时只需要子组件做如下修改，父组件就可以正常调用
 
@@ -4320,7 +4320,7 @@ export default defineComponent({
 
 1.vue3 组件可以包含多个根节点， vue2 只能包含一个根节点
 
-2.vue3 组合式 api,新增<script setup>语法糖
+2.vue3 组合式 api,新增`<script setup>`语法糖
 
 3.vue3 新增 teleport 组件
 
