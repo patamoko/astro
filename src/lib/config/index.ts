@@ -17,10 +17,13 @@ export type {
   FriendLink,
   FriendsConfig,
   FriendsIntro,
+  MomentsChannelConfig,
+  MomentsConfig,
   RouterItem,
   SiteBasicConfig,
   SiteYamlConfig,
   SnowfallConfig,
   SocialConfig,
   SocialPlatform,
+  WritingRoomConfig,
 } from './types';

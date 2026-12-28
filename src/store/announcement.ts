@@ -10,7 +10,8 @@ import { announcements } from '@constants/announcements';
 import { atom, computed } from 'nanostores';
 import type { Announcement } from '@/types/announcement';
 
-const STORAGE_KEY = 'announcement-read-ids';
+const STORAGE_KEY = 'announcement-read-ids:v1';
+const LEGACY_STORAGE_KEY = 'announcement-read-ids';
 
 /**
  * Set of read announcement IDs (persisted to localStorage)
@@ -26,6 +27,14 @@ export const announcementInitialized = atom<boolean>(false);
  * Whether the announcement list popup is open
  */
 export const announcementListOpen = atom<boolean>(false);
+
+if (typeof window !== 'undefined') {
+  const notifyPanel = () => {
+    if (announcementListOpen.get()) window.dispatchEvent(new Event('koharu:announcement-open'));
+  };
+  announcementListOpen.listen(notifyPanel);
+  window.addEventListener('koharu:announcement-ready', notifyPanel);
+}
 
 /**
  * Check if an announcement is currently active based on dates
@@ -72,10 +81,12 @@ function loadReadIds(): void {
   if (typeof window === 'undefined') return;
 
   try {
-    const stored = localStorage.getItem(STORAGE_KEY);
+    const stored = localStorage.getItem(STORAGE_KEY) ?? localStorage.getItem(LEGACY_STORAGE_KEY);
     if (stored) {
       const ids = JSON.parse(stored) as string[];
       readAnnouncementIds.set(new Set(ids));
+      localStorage.setItem(STORAGE_KEY, stored);
+      localStorage.removeItem(LEGACY_STORAGE_KEY);
     }
   } catch (e) {
     console.warn('[Announcement] Failed to parse stored read IDs', e);
@@ -111,7 +122,11 @@ export function markAsRead(id: string): void {
  * Open announcement list popup
  */
 export function openAnnouncementList(): void {
+  const wasOpen = announcementListOpen.get();
   announcementListOpen.set(true);
+  // A previous import may have failed while the store remained open. Every
+  // explicit click must still reach the lazy owner so Astro can retry it.
+  if (wasOpen && typeof window !== 'undefined') window.dispatchEvent(new Event('koharu:announcement-open'));
 }
 
 /**

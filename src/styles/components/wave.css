@@ -1,6 +1,6 @@
 .wave-wrap {
   width: 100%;
-  height: 15dvh;
+  height: 15svh;
   min-height: 3.125rem;
   max-height: 9.375rem;
   position: absolute;
@@ -107,5 +107,25 @@
     -moz-transform: translate(85px, 0%);
     -o-transform: translate(85px, 0%);
     transform: translate(85px, 0%);
+  }
+}
+
+/* Settings Center controls */
+
+/* Hide cover waves when their individual preference is disabled. */
+html.wave-off .wave-wrap {
+  display: none;
+}
+
+/* The master motion preference preserves the wave shape but stops its animation. */
+html.motion-off .wave .parallax > use {
+  /* html.motion-off … outranks the .wave-wrap-nested source rule, so no !important needed. */
+  animation: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Matches the .wave-wrap-nested source rule's specificity and comes later, so it wins. */
+  .wave-wrap .wave .parallax > use {
+    animation: none;
   }
 }

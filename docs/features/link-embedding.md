@@ -97,10 +97,10 @@ https://react-tweet.vercel.app/
 1. **Remark 插件解析**: `remark-link-embed` 插件在 Markdown 编译时识别独行链接
 2. **链接分类**:
    - 检测 Twitter/X 链接并提取 Tweet ID (客户端水合)
-   - 其他链接使用 **metascraper** 在构建时获取 OG 数据 (服务端渲染)
+   - 其他链接使用 **linkpeek** 在构建时获取 OG 数据 (服务端渲染)
 3. **构建时处理**:
    - Tweet: 生成占位符,客户端水合
-   - 链接预览: 使用 metascraper 获取元数据,生成完整静态 HTML
+   - 链接预览: 使用 linkpeek 获取元数据,生成完整静态 HTML
 4. **客户端水合**: `EmbedHydrator` 组件仅处理 Tweet 嵌入
 
 ### 架构图
@@ -114,45 +114,40 @@ remark-link-embed 插件 (识别独行链接)
 │                    ↓
 │               EmbedHydrator (客户端水合 TweetEmbed)
 │
-└─ 普通链接 → metascraper 构建时获取 OG 数据
+└─ 普通链接 → linkpeek 构建时获取 OG 数据
                    ↓
               生成完整静态 HTML
 ```
 
 ## 配置选项
 
-在 `src/constants/content-config.ts` 中可以配置:
+在 `config/site.yaml` 的 `content:` 段中配置(相关字段):
 
-```typescript
-export interface ContentConfig {
-  // ... 其他配置
-
-  // 是否启用链接嵌入功能
-  enableLinkEmbed: boolean;
-
-  // 是否启用 Tweet 嵌入
-  enableTweetEmbed: boolean;
-
-  // 是否启用 OG 链接预览
-  enableOGPreview: boolean;
-
-  // 预览数据缓存时间(秒)
-  previewCacheTime: number;
-
-  // 是否懒加载嵌入内容
-  lazyLoadEmbeds: boolean;
-}
-
-export const defaultContentConfig: ContentConfig = {
-  // ... 其他配置
-  enableLinkEmbed: true,
-  enableTweetEmbed: true,
-  enableOGPreview: true,
-  enableCodePenEmbed: true,
-  previewCacheTime: 30, // 30 days
-  lazyLoadEmbeds: true,
-};
+```yaml
+content:
+  # ... 其他内容处理选项
+  enableLinkEmbed: true # 链接卡片预览
+  enableCodePenEmbed: true # CodePen 嵌入
+  enableTweetEmbed: true # 推文嵌入
+  enableOGPreview: true # OG 预览卡片
+  previewCacheTime: 30 # 预览缓存时间(天)
+  lazyLoadEmbeds: true # 延迟加载嵌入
 ```
+
+字段说明:
+
+| 字段 | 默认值 | 说明 |
+| --- | --- | --- |
+| `enableLinkEmbed` | `true` | 是否启用链接嵌入功能(总开关) |
+| `enableCodePenEmbed` | `true` | 是否启用 CodePen 嵌入 |
+| `enableTweetEmbed` | `true` | 是否启用 Tweet 嵌入 |
+| `enableOGPreview` | `true` | 是否启用 OG 链接预览卡片 |
+| `previewCacheTime` | `30` | 预览数据缓存时间,单位为**天** |
+| `lazyLoadEmbeds` | `true` | 是否懒加载嵌入内容 |
+
+默认值与校验逻辑由 `src/lib/config/content.ts` 的 `normalizeContentConfig()` 统一维护,`content:` 段可以只写需要覆盖的字段,其余字段沿用默认值。`src/constants/content-config.ts` 只是对 `@lib/config/site` 的再导出,直接修改它不会生效。
+
+修改 `config/site.yaml` 后需要重启 dev server 或重新构建,YAML 配置在构建时会被缓存。
 
 ## 文件结构
 
@@ -160,7 +155,7 @@ export const defaultContentConfig: ContentConfig = {
 src/
 ├── lib/
 │   └── markdown/
-│       ├── remark-link-embed.ts      # Remark 插件(使用 metascraper)
+│       ├── remark-link-embed.ts      # Remark 插件(通过 og-fetcher 使用 linkpeek)
 │       └── link-utils.ts             # 链接检测工具
 ├── components/
 │   └── embed/
@@ -171,22 +166,23 @@ src/
         └── embed.css                 # 嵌入组件样式
 ```
 
-## 构建时数据获取 (metascraper)
+## 构建时数据获取 (linkpeek)
 
-链接预览使用 **metascraper** 在构建时获取 OG 元数据,无需 API 端点:
+链接预览使用 **linkpeek** 在构建时获取 OG 元数据,无需 API 端点:
 
-- **强大的元数据提取**: metascraper 支持多种元数据源和规则
+- **元数据提取**: 读取 Open Graph、Twitter Card、JSON-LD 与 HTML 标签
 - **构建时处理**: OG 数据在 Markdown 编译期间获取
 - **完全静态化**: 无运行时开销
 - **优雅降级**: 如果获取失败,会降级为简单链接
 - **自动更新**: 链接内容更新需要重新构建站点
 
-### metascraper 特性
+### linkpeek 特性
 
 - 支持 og:title, og:description, og:image 等标准 Open Graph 标签
 - 自动提取网站 logo/favicon
 - 智能回退到 meta 标签和 HTML title
-- 高度可定制的规则系统
+- 按响应头和 `<meta charset>` 解码,GBK/GB18030、Shift_JIS 等非 UTF-8 网页不会乱码
+- 5 秒超时覆盖整个请求(含正文读取),并限制读取的字节数
 
 ## 性能优化
 
@@ -234,24 +230,25 @@ src/
 
 ## 禁用功能
 
-如需禁用此功能,可在 `src/constants/content-config.ts` 中设置:
+如需禁用此功能,可在 `config/site.yaml` 的 `content:` 段中设置:
 
-```typescript
-export const defaultContentConfig: ContentConfig = {
-  // ...
-  enableLinkEmbed: false,
-  // 或单独禁用某个功能
-  enableTweetEmbed: false,
-  enableOGPreview: false,
-};
+```yaml
+content:
+  enableLinkEmbed: false # 关闭链接嵌入总开关
+  # 或单独禁用某个功能
+  enableTweetEmbed: false
+  enableOGPreview: false
+  enableCodePenEmbed: false
 ```
+
+同样地,修改后需要重启 dev server 或重新构建才会生效。
 
 ## 技术栈
 
 - **react-tweet**: Tweet 嵌入库
-- **metascraper**: 强大的元数据提取库，构建时获取 OG 数据
+- **linkpeek**: 元数据提取库，构建时获取 OG 数据
 - **remark**: Markdown 处理
 - **unist-util-visit**: AST 遍历
 - **React 19**: Tweet 组件渲染
-- **Astro 5**: 框架集成
+- **Astro 7**: 框架集成
 - **静态站点生成 (SSG)**: 链接预览在构建时生成

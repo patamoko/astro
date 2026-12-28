@@ -3,8 +3,8 @@
  * Extracted to break the circular dependency: posts → categories → posts.
  */
 
-import { categoryMap } from '@constants/category';
-import { encodeSlug } from '../route';
+import { categoryMap } from '@lib/config/site';
+import { encodeSlug } from '../url';
 
 /**
  * Build category path from category names

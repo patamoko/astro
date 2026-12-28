@@ -1,110 +1,186 @@
-/* Pagefind Search UI Custom Styles */
+/* Pagefind Component UI theme overrides */
 
-/* CSS Variables Override */
 :root {
-  /* --pagefind-ui-scale: 1; */
-  --pagefind-ui-primary: hsl(var(--primary));
-  --pagefind-ui-text: #393939;
-  --pagefind-ui-background: var(--gradient-bg-start);
-  --pagefind-ui-border: #e5e5e5;
-  --pagefind-ui-tag: rgba(237, 110, 160, 0.15);
-  --pagefind-ui-border-width: 1px;
-  --pagefind-ui-border-radius: 0.75rem;
-  --pagefind-ui-image-border-radius: 0.5rem;
-  --pagefind-ui-font: inherit;
+  --pf-text: #393939;
+  --pf-text-secondary: #666;
+  --pf-text-muted: #767676;
+  --pf-background: var(--gradient-bg-start);
+  --pf-border: #e5e5e5;
+  --pf-border-focus: hsl(var(--primary));
+  --pf-hover: hsl(var(--accent));
+  --pf-mark: hsl(var(--primary));
+  --pf-outline-focus: hsl(var(--primary));
+  --pf-font: inherit;
+  --pf-input-height: 2.5rem;
+  --pf-input-font-size: 1rem;
+  --pf-border-radius: 0.5rem;
+  --pf-searchbox-max-width: 100%;
+  --pf-searchbox-dropdown-max-height: calc(80dvh - 13rem);
 }
 
 .dark {
-  --pagefind-ui-text: #e5e5e5;
-  --pagefind-ui-background: var(--gradient-bg-start);
-  --pagefind-ui-border: rgba(255, 255, 255, 0.15);
-  --pagefind-ui-tag: rgba(241, 139, 179, 0.2);
+  --pf-text: #e5e5e5;
+  --pf-text-secondary: #b7b7b7;
+  --pf-text-muted: #a0a0a0;
+  --pf-border: rgba(255, 255, 255, 0.15);
+  --pf-border-focus: hsl(var(--primary));
+  --pf-hover: rgba(255, 255, 255, 0.08);
+  --pf-mark: hsl(var(--primary));
 }
 
-.search-dialog:has(.pagefind-ui__results) .search-empty-hint,
-.search-dialog:has(.pagefind-ui__message) .search-empty-hint {
-  display: none;
-}
-
-.pagefind-ui__search-input {
+#search-for-dialog,
+#search-for-dialog pagefind-searchbox {
+  display: block;
   width: 100%;
-  interpolate-size: allow-keywords;
-  @apply !h-10 !rounded-lg !px-4 !py-0 !font-normal transition-all duration-300 md:!px-2 md:!text-sm;
 }
 
-.pagefind-ui__search-input:not(:placeholder-shown) {
-  width: calc(100% - 3.5rem);
+/*
+  Search dialog. The Pagefind input is the dialog's header row and its results flow below it
+  instead of floating in a dropdown, so the panel stays a compact bar until there is something
+  to show. Pagefind scopes its own rules with :is(*, #\#) three times, hence the same prefix.
+*/
+.search-dialog {
+  --pf-text: hsl(var(--foreground));
+  --pf-text-secondary: hsl(var(--muted-foreground));
+  --pf-text-muted: hsl(var(--muted-foreground));
+  --pf-input-height: 3.5rem;
+  --pf-input-font-size: 1.0625rem;
+  --pf-searchbox-dropdown-max-height: min(58dvh, 32rem);
 }
 
-.pagefind-ui__form.svelte-e9gkc3::before {
+/* Keyboard hints only mean something once there is a result to move through. */
+.search-dialog:not(:has(.pf-searchbox.open .pf-searchbox-result:not(.pf-searchbox-placeholder))) .search-dialog-footer {
   display: none;
 }
 
-.pagefind-ui__search-input:focus {
+.search-dialog .kbd {
+  color: hsl(var(--muted-foreground));
+  background: hsl(var(--muted));
+  border-color: hsl(var(--border));
+  box-shadow: 0 1px 0 hsl(var(--border));
+}
+
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox-input-wrapper::before {
+  inset-inline-start: 1.125rem;
+  top: calc((var(--pf-input-height) - 1.125rem) / 2);
+  width: 1.125rem;
+  height: 1.125rem;
+  background-color: hsl(var(--primary));
+}
+
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox-input {
+  padding-inline: 3rem 5rem;
+  border: 0;
+  border-bottom: 1px solid transparent;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+  caret-color: hsl(var(--primary));
+  transition: border-color 200ms var(--ease-out-quart);
+}
+
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox.open .pf-searchbox-input {
+  border-bottom-color: color-mix(in oklab, currentColor 10%, transparent);
+}
+
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox-dropdown {
+  position: static;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox-results {
+  padding: 0.5rem;
+}
+
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox-result {
+  padding: 0.625rem 0.875rem;
+  border-radius: 0.75rem;
+  transition: background-color 160ms var(--ease-out-quart);
+}
+
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox-result:hover {
+  background: hsl(var(--primary) / 0.06);
+}
+
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox-result[data-pf-selected] {
   outline: none;
-  border-color: hsl(var(--primary));
+  background: hsl(var(--primary) / 0.1);
 }
 
-/* Clear Button */
-.search-dialog .pagefind-ui__search-clear {
-  @apply text-primary bg-primary/20 top-0 h-10 cursor-pointer rounded-lg border-none px-2 py-1 text-sm font-medium whitespace-nowrap transition-all duration-200;
-  @apply md:px-2.5 md:py-0.5;
-}
-.pagefind-ui__search-clear:hover {
-  background: hsl(var(--primary));
-  color: white;
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox-result-title {
+  font-size: 0.9375rem;
+  font-weight: 600;
+  transition: color 160ms var(--ease-out-quart);
 }
 
-/* Results Area */
-.pagefind-ui__results-area {
-  @apply !mt-0;
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox-result[data-pf-selected] .pf-searchbox-result-title {
+  color: hsl(var(--primary));
 }
 
-/* Message */
-.pagefind-ui__message {
-  @apply justify-center self-center !pb-2;
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox-result-excerpt {
+  display: -webkit-box;
+  margin-top: 0.25rem;
+  overflow: hidden;
+  font-size: 0.8125rem;
+  line-height: 1.6;
+  white-space: normal;
+  text-overflow: clip;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
 }
 
-/* Result Item */
-.pagefind-ui__result {
-  background: rgba(0, 0, 0, 0.03);
-  transition: all 0.25s ease;
-  @apply bg-accent mb-2 rounded-lg !border-none !p-3;
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog .pf-searchbox-result-excerpt mark {
+  padding: 0 0.1em;
+  border-radius: 0.2em;
+  background: hsl(var(--primary) / 0.12);
+  color: hsl(var(--primary));
 }
 
-.dark .pagefind-ui__result {
-  background: rgba(255, 255, 255, 0.05);
+:is(*, #\#):is(*, #\#):is(*, #\#) .search-dialog :is(.pf-searchbox-empty, .pf-searchbox-loading) {
+  padding: 2rem 1rem;
+  font-size: 0.875rem;
 }
 
-/* Keyboard navigation selected state */
-.pagefind-ui__result[data-selected="true"],
-.pagefind-ui__button[data-selected="true"] {
-  @apply ring-2 ring-primary/50 bg-primary/5;
+@media (max-width: 768px) {
+  .search-dialog {
+    /* 16px keeps iOS from zooming the page when the input takes focus. */
+    --pf-input-font-size: 1rem;
+    --pf-searchbox-dropdown-max-height: calc(100dvh - 7rem);
+  }
 }
 
-.dark .pagefind-ui__result[data-selected="true"],
-.dark .pagefind-ui__button[data-selected="true"] {
-  @apply bg-primary/10;
+/* Each new result list cascades in top to bottom (capped so long lists do not lag). */
+@media (prefers-reduced-motion: no-preference) {
+  html:is([data-motion="lively"], [data-motion="subtle"])
+    .search-dialog
+    :is(.pf-searchbox-group, .pf-searchbox-result:not(.pf-searchbox-group *)) {
+    --rise-y: 0.5rem;
+    animation: motion-rise 380ms var(--ease-out-expo) both;
+    animation-delay: calc(var(--result-i, 7) * 30ms);
+  }
 }
 
-.pagefind-ui__result-inner {
-  @apply !mt-0;
+.search-dialog :is(.pf-searchbox-group, .pf-searchbox-result):nth-child(1) {
+  --result-i: 0;
 }
-
-/* Result Link */
-.pagefind-ui__result-link {
-  @apply !text-primary hover:!text-blue transition-colors duration-300 hover:!no-underline;
+.search-dialog :is(.pf-searchbox-group, .pf-searchbox-result):nth-child(2) {
+  --result-i: 1;
 }
-
-/* Result Excerpt */
-.pagefind-ui__result-excerpt {
-  @apply line-clamp-2;
+.search-dialog :is(.pf-searchbox-group, .pf-searchbox-result):nth-child(3) {
+  --result-i: 2;
 }
-.pagefind-ui__result-excerpt mark {
-  @apply text-primary bg-primary/20 py-px font-bold;
+.search-dialog :is(.pf-searchbox-group, .pf-searchbox-result):nth-child(4) {
+  --result-i: 3;
 }
-
-/* Button Styles */
-.pagefind-ui button[type="button"] {
-  @apply mt-2;
+.search-dialog :is(.pf-searchbox-group, .pf-searchbox-result):nth-child(5) {
+  --result-i: 4;
+}
+.search-dialog :is(.pf-searchbox-group, .pf-searchbox-result):nth-child(6) {
+  --result-i: 5;
+}
+.search-dialog :is(.pf-searchbox-group, .pf-searchbox-result):nth-child(7) {
+  --result-i: 6;
 }

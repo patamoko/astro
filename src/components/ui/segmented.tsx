@@ -1,7 +1,9 @@
+import { animation } from '@constants/design-tokens';
 import { useControlledState } from '@hooks/useControlledState';
+import { useGlideIndicator } from '@hooks/useGlideIndicator';
+import { readMotionLevel, subscribeMotionLevel } from '@lib/motion-level';
 import { cn } from '@lib/utils';
-import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 export type OptionType<T extends string | number = string | number> = {
   label?: string;
@@ -16,16 +18,25 @@ type SegmentedProps<T extends string | number = string | number> = {
   className?: string;
   indicateClass?: string;
   itemClass?: string;
-  id?: string;
   value?: T; // 受控
 };
+
+const ICON_POP: Keyframe[] = [
+  { scale: 0.7, easing: `cubic-bezier(${animation.bezier.outQuart.join(',')})` },
+  { scale: 1.12, offset: 0.45, easing: 'ease-in-out' },
+  { scale: 1 },
+];
+
+function popIcon(button: HTMLElement) {
+  if (readMotionLevel() !== 'lively') return;
+  button.querySelector('.segmented-icon')?.animate(ICON_POP, { duration: 460 });
+}
 
 export const Segmented = <T extends string | number = string | number>({
   options,
   defaultValue,
   onChange,
   className,
-  id,
   indicateClass,
   itemClass,
   value,
@@ -35,67 +46,53 @@ export const Segmented = <T extends string | number = string | number>({
     defaultValue: (defaultValue ?? options[0]?.value ?? '') as T,
     onChange,
   });
-  const shouldReduceMotion = useReducedMotion();
+  const trackRef = useRef<HTMLDivElement>(null);
+  const thumbRef = useRef<HTMLSpanElement>(null);
+  useEffect(() => {
+    return subscribeMotionLevel(() => {
+      if (readMotionLevel() === 'lively') return;
+      for (const icon of trackRef.current?.querySelectorAll('.segmented-icon') ?? []) {
+        for (const flight of icon.getAnimations()) flight.cancel();
+      }
+    });
+  }, []);
+  useGlideIndicator(trackRef, thumbRef, selectedValue === undefined ? null : String(selectedValue));
 
   return (
     <div
-      className={cn(
-        'flex w-fit cursor-pointer select-none rounded-sm bg-muted p-1 font-semibold text-xs backdrop-blur-lg',
-        className,
-      )}
+      ref={trackRef}
+      className={cn('segmented flex w-fit select-none rounded-xl bg-muted p-1 font-semibold text-xs', className)}
     >
+      <span ref={thumbRef} aria-hidden="true" className={cn('segmented-thumb', indicateClass)} />
       {options.map((option) => {
         if (!option) return null;
         const { label, value, icon } = option;
         const selected = selectedValue === value;
         return (
-          <motion.div
-            className={cn(
-              'relative flex-center cursor-pointer gap-1.5 px-3 py-1 first:rounded-l-xs last:rounded-r-xs',
-              { 'text-primary-foreground': selected },
-              { 'opacity-50': !selected },
-              itemClass,
-            )}
-            onClick={() => setSelectedValue(value)}
+          <button
+            type="button"
+            className={cn('segmented-item flex-center cursor-pointer rounded-lg px-3 py-1 outline-none', itemClass)}
+            onClick={(event) => {
+              if (!selected) popIcon(event.currentTarget);
+              setSelectedValue(value);
+            }}
+            aria-label={label ?? String(value)}
+            aria-pressed={selected}
+            data-selected={selected || undefined}
+            data-glide-key={String(value)}
             key={value}
-            layout={!shouldReduceMotion}
-            transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 30 }}
           >
-            {/* 图标 */}
-            {icon && <span className="flex-center shrink-0">{React.createElement(icon, { className: 'w-4 h-4' })}</span>}
-
-            {/* 文字标签 - 只在选中时显示 */}
-            <AnimatePresence initial={false} mode="wait">
-              {selected && label && (
-                <motion.span
-                  initial={shouldReduceMotion ? undefined : { width: 0, opacity: 0 }}
-                  animate={{ width: 'auto', opacity: 1 }}
-                  exit={shouldReduceMotion ? undefined : { width: 0, opacity: 0 }}
-                  transition={
-                    shouldReduceMotion
-                      ? { duration: 0 }
-                      : {
-                          width: { duration: 0.2, ease: 'easeInOut' },
-                          opacity: { duration: 0.15, ease: 'easeInOut' },
-                        }
-                  }
-                  className="overflow-hidden whitespace-nowrap"
-                >
-                  {label}
-                </motion.span>
+            <span className="segmented-content">
+              {icon && <span className="segmented-icon">{React.createElement(icon, { className: 'size-4' })}</span>}
+              {label && (
+                <span className="segmented-label" aria-hidden={!selected}>
+                  <span className="segmented-label-clip">
+                    <span className="segmented-label-text">{label}</span>
+                  </span>
+                </span>
               )}
-            </AnimatePresence>
-
-            {/* 选中背景 */}
-            {selected && (
-              <motion.div
-                layoutId={`segmented_selected_bg_${id ?? 'default'}`}
-                className={cn('absolute inset-0 -z-10 rounded-sm bg-gradient-shoka-button', indicateClass)}
-                transition={shouldReduceMotion ? { duration: 0 } : { type: 'spring', stiffness: 400, damping: 30 }}
-                style={{ willChange: shouldReduceMotion ? 'auto' : 'transform' }}
-              />
-            )}
-          </motion.div>
+            </span>
+          </button>
         );
       })}
     </div>

@@ -6,6 +6,7 @@
  */
 
 import { useAudioPlayer } from '@hooks/useAudioPlayer';
+import { useElementVisibility } from '@hooks/useElementVisibility';
 import { useTranslation } from '@hooks/useTranslation';
 import type { MetingSong } from '@lib/meting';
 import { resolvePlaylist } from '@lib/meting';
@@ -29,8 +30,21 @@ interface AudioPlayerProps {
   element: HTMLElement;
 }
 
+async function resolveGroupsSequentially(
+  groups: AudioGroup[],
+  apiUrl: string | undefined,
+  index = 0,
+  resolved: MetingSong[][] = [],
+): Promise<MetingSong[][]> {
+  if (index >= groups.length) return resolved;
+
+  const songs = await resolvePlaylist(groups[index].list, apiUrl);
+  return resolveGroupsSequentially(groups, apiUrl, index + 1, [...resolved, songs]);
+}
+
 export function AudioPlayer({ element }: AudioPlayerProps) {
   const { t } = useTranslation();
+  const isVisible = useElementVisibility(element);
   const dataSrc = element.dataset.src || '[]';
   const apiUrl = element.dataset.api;
 
@@ -52,6 +66,7 @@ export function AudioPlayer({ element }: AudioPlayerProps) {
   // Resolve all URLs via Meting API
   // biome-ignore lint/correctness/useExhaustiveDependencies: retryCount is an intentional trigger to re-run the effect
   useEffect(() => {
+    if (!isVisible) return;
     let cancelled = false;
 
     async function resolve() {
@@ -59,19 +74,20 @@ export function AudioPlayer({ element }: AudioPlayerProps) {
       setError(null);
 
       try {
-        const allTracks: MetingSong[] = [];
-        const resolvedGroups: PlaylistGroup[] = [];
-
-        for (const group of audioGroups) {
-          const startIndex = allTracks.length;
-          const songs = await resolvePlaylist(group.list, apiUrl);
-          allTracks.push(...songs);
-          resolvedGroups.push({
+        // Resolve groups sequentially to provide backpressure and avoid triggering Meting API rate limits.
+        const songsByGroup = await resolveGroupsSequentially(audioGroups, apiUrl);
+        const allTracks = songsByGroup.flat();
+        let startIndex = 0;
+        const resolvedGroups = audioGroups.map((group, index) => {
+          const songs = songsByGroup[index];
+          const resolvedGroup = {
             title: group.title,
             startIndex,
             count: songs.length,
-          });
-        }
+          };
+          startIndex += songs.length;
+          return resolvedGroup;
+        });
 
         if (!cancelled) {
           setTracks(allTracks);
@@ -90,7 +106,7 @@ export function AudioPlayer({ element }: AudioPlayerProps) {
     return () => {
       cancelled = true;
     };
-  }, [audioGroups, apiUrl, retryCount]);
+  }, [audioGroups, apiUrl, retryCount, isVisible]);
 
   const player = useAudioPlayer(tracks);
   const currentTrack = tracks[player.state.currentIndex] ?? null;

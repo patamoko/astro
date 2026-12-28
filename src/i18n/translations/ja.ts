@@ -7,6 +7,29 @@
 import type { UIStrings } from '../types';
 
 export const uiStrings: UIStrings = {
+  // Index pages
+  'index.posts': '件の投稿',
+  'index.years': '年',
+  'index.categories': '件のカテゴリー',
+  'index.tags': '個のタグ',
+  'index.mostUsed': '最多のタグ',
+  'category.filter': 'サブカテゴリー',
+  'colophon.seal': '奥付',
+  'colophon.filter': '奥付マークで絞り込む',
+  'tag.filter': 'タグを絞り込む',
+  'tag.filterPlaceholder': 'タグ名を入力',
+  'tag.noMatches': '一致するタグがありません',
+  'tag.singleTags': '1回だけ使われたタグがあと{count}個',
+  'archives.jumpToYear': '{year}年へ移動',
+  'archives.legendFew': '少ない',
+  'archives.legendMany': '多い',
+  'archives.calendar': '投稿カレンダー',
+  'archives.monthLabel': '{year}年{month}月 · {count}件の投稿',
+  'friends.countUnit': '人の友達',
+  'friends.emptyTitle': '友達リンクはまだありません',
+  'friends.emptyDesc': 'あなたのサイトを紹介して、最初の友達になりませんか。',
+  'moments.messageActions': 'メッセージの操作',
+
   // ── ナビゲーション ──────────────────────────────────────────────
   'nav.home': 'ホーム',
   'nav.posts': '投稿',
@@ -22,8 +45,11 @@ export const uiStrings: UIStrings = {
   // ── 一般 ──────────────────────────────────────────────────
   'common.search': '検索',
   'common.close': '閉じる',
+  'viewer.loadError': 'ビューアを読み込めませんでした。ページを再読み込みしてお試しください。',
+  'search.loadError': '検索を読み込めませんでした。ページを再読み込みしてお試しください。',
   'common.copy': 'コピー',
   'common.copied': 'コピーしました',
+  'common.copyFailed': '自動コピーに失敗しました。リンクを手動でコピーしてください。',
   'common.loading': '読み込み中...',
   'common.noResults': '結果が見つかりません',
   'common.backToTop': 'トップに戻る',
@@ -54,6 +80,14 @@ export const uiStrings: UIStrings = {
   'post.seriesPrev': '前へ',
   'post.seriesNext': '次へ',
   'post.fallbackNotice': 'この投稿は「{lang}」では表示できません。元の投稿を表示しています。',
+  'post.markdown.copy': 'Markdown をコピー',
+  'post.markdown.copied': 'コピーしました',
+  'post.markdown.downloadedInstead': 'クリップボードを使えないため、ダウンロードしました',
+  'post.markdown.failed': 'Markdown を取得できませんでした',
+  'post.markdown.more': 'その他の Markdown 操作',
+  'post.markdown.download': '.md をダウンロード',
+  'post.markdown.openInEditor': '執筆室で開く',
+  'post.markdown.localEditors': 'ローカルエディタ',
   'post.draft': '下書き',
   'post.pinned': '固定済み',
   'post.noPostsFound': '投稿が見つかりません',
@@ -86,13 +120,17 @@ export const uiStrings: UIStrings = {
   'search.suggestion': '検索結果が見つかりません。 こちらの検索をお試しください:',
   'search.searching': '[SEARCH_TERM]を検索中...',
   'search.dialogTitle': '投稿を検索',
-  'search.dialogHint': 'キーワードを入力して投稿を検索します',
   'search.dialogClose': '閉じる',
   'search.dialogSelect': '選択',
   'search.dialogOpen': '開く',
 
   // ── 友達 ─────────────────────────────────────────────────
   'friends.title': '友達',
+  'friends.all': 'すべて',
+  'friends.ungrouped': '未分類',
+  'friends.filterLabel': 'リンクをグループで絞り込む',
+  'friends.emptyGroupTitle': 'このグループにはまだサイトがありません',
+  'friends.emptyGroupDescription': 'ほかのグループのブログも見てみましょう。',
   'friends.applyTitle': '友達のリンクに適用',
   'friends.siteName': 'サイト名',
   'friends.siteUrl': 'サイトのURL',
@@ -123,6 +161,8 @@ export const uiStrings: UIStrings = {
   'code.wrapLines': '文字の折り返し',
   'code.viewSource': 'ソースを表示',
   'code.viewRendered': 'レンダリングされた表示',
+  'code.collapse': 'コードを折りたたむ',
+  'code.expand': 'コードを展開',
 
   // ── 図表 / インフォグラフィック ───────────────────────────────────
   'diagram.fullscreen': 'フルスクリーン',
@@ -132,9 +172,22 @@ export const uiStrings: UIStrings = {
   'diagram.zoomOut': '縮小',
   'diagram.resetZoom': 'リセット',
   'diagram.fitToScreen': '画面に合わせる',
+  'diagram.actualSize': '実際のサイズ',
   'diagram.download': '画像をダウンロード',
+  'diagram.resize': '図のサイズを変更',
+  'diagram.resizeHint': 'ドラッグでサイズ変更、ダブルクリックで元に戻す',
+  'diagram.renderError': '図を表示できませんでした',
+  'diagram.loadingSlow': '図の読み込みに時間がかかっています',
+  'diagram.errorHelp': 'ページを再読み込みするか、ツールバーから図のソースを表示・コピーできます。',
+  'diagram.errorHelpNoSource': 'ページを再読み込みしてお試しください。',
+  'diagram.reload': '再読み込み',
+  'diagram.gestureHint': 'ピンチ/ホイールで拡大縮小・ドラッグで移動・ダブルクリックで拡大',
 
   // ── Lightboxでの画像表示 ──────────────────────────────────────────
+  'image.preview': '画像プレビュー',
+  'image.loadError': '画像を読み込めませんでした',
+  'image.retry': '再試行',
+  'image.hintMobileGallery': '左右にスワイプで切替 · ピンチで拡大 · 下にスワイプで閉じる',
   'image.zoomIn': '拡大',
   'image.zoomOut': '縮小',
   'image.resetZoom': 'リセット',
@@ -144,8 +197,8 @@ export const uiStrings: UIStrings = {
   'image.prev': '前へ',
   'image.next': '次へ',
   'image.counter': '{current} / {total}',
-  'image.hintDesktop': 'ダブルクリックで拡大、スクロール/ピンチで大きさを変更',
-  'image.hintMobile': 'ダブルタップで拡大、ピンチで大きさを変更',
+  'image.hintDesktop': 'ダブルクリックで拡大 · スクロールでズーム · 余白をクリックして閉じる',
+  'image.hintMobile': 'ダブルタップ・ピンチで拡大 · 下にスワイプ・余白をタップして閉じる',
 
   // ── メディアコントロール ──────────────────────────────────────────
   'media.play': '再生',
@@ -166,6 +219,7 @@ export const uiStrings: UIStrings = {
   'media.playModeLoop': '1回のみリピート',
 
   // ── フッター ──────────────────────────────────────────────────
+  'footer.licenseScope': '特に記載のない限り、オリジナル記事の本文に適用されるライセンス：',
   'footer.poweredBy': 'Powered by {name}',
   'footer.totalPosts': '{count}件の投稿',
   'footer.totalWords': '{count}文字',
@@ -176,10 +230,16 @@ export const uiStrings: UIStrings = {
   'footer.wordUnit': '文字',
   'footer.postUnit': '投稿',
 
-  // ── Analytics Stats ─────────────────────────────────────────
-  'stats.pageviews': 'アクセス数',
+  // ── ソーシャル ────────────────────────────────────────────────
+  'social.platform.wechat': 'WeChat',
+  'social.viewQrCode': '{name}のQRコードを表示',
+  'social.qrCodeAlt': '{name}のQRコード',
+
+  // ── 解析の統計 ─────────────────────────────────────────
+  'stats.pageviews': 'ページビュー',
 
   // ── ページ付け ──────────────────────────────────────────────
+  'pagination.label': 'ページ送り',
   'pagination.prev': '前へ',
   'pagination.next': '次へ',
   'pagination.page': 'ページ: {page}',
@@ -197,6 +257,56 @@ export const uiStrings: UIStrings = {
   'floating.christmas': 'クリスマスエフェクトに切り替え',
   'floating.bgm': 'BGM',
   'floating.toggleToolbar': 'ツールバーを切り替え',
+  'floating.settings': '設定',
+
+  // ── Settings Panel ────────────────────────────────────────
+  'settings.title': '設定',
+  'settings.reader': '読書',
+  'settings.general': '一般',
+  'settings.closePanel': '設定パネルを閉じる',
+  'settings.fontPreset': 'フォント',
+  'settings.fontPreset.round': '丸ゴシック',
+  'settings.fontPreset.system': 'システム',
+  'settings.fontPreset.serif': 'セリフ',
+  'settings.fontPreset.wenkai': '文楷',
+  'settings.fontPreset.local': 'ローカルフォント',
+  'settings.localFont.title': 'ローカルフォントを選択',
+  'settings.localFont.description': 'この端末にインストールされているフォントを本文に使用します',
+  'settings.localFont.permission':
+    'ブラウザーがローカルフォント一覧へのアクセスを求めます。フォントデータはプレビューと選択にのみ使用され、アップロードされません。',
+  'settings.localFont.requestAccess': 'ローカルフォントを読み込む',
+  'settings.localFont.loading': 'フォントを読み込み中…',
+  'settings.localFont.search': 'フォントを検索',
+  'settings.localFont.preview': '春風が川辺を緑にする Aa 123',
+  'settings.localFont.empty': '一致するフォントがありません',
+  'settings.localFont.unsupported':
+    'このブラウザーではローカルフォントを一覧表示できませんが、正確なフォント名を入力できます。',
+  'settings.localFont.denied': 'ローカルフォントへのアクセスが許可されませんでした。フォント名を手動で入力できます。',
+  'settings.localFont.error': 'ローカルフォントを読み込めませんでした。フォント名を手動で入力できます。',
+  'settings.localFont.manualLabel': 'フォント名',
+  'settings.localFont.manualPlaceholder': '例：ヒラギノ角ゴシック',
+  'settings.localFont.useFont': '使用',
+  'settings.localFont.change': 'ローカルフォントを変更',
+  'settings.fontSize': '文字サイズ',
+  'settings.lineHeight': '行間',
+  'settings.measure': '行幅',
+  'settings.auto': '自動',
+  'settings.justify': '両端揃え',
+  'settings.scrollProgress': 'スクロール進捗バー',
+  'settings.christmas': 'クリスマスエフェクト',
+  'settings.bgmWidget': 'BGM ウィジェット',
+  'settings.motionLevel': 'モーション',
+  'settings.motionLevel.lively': 'いきいき',
+  'settings.motionLevel.subtle': 'ひかえめ',
+  'settings.motionLevel.reduced': '減らす',
+  'settings.motionLevel.livelyHint': '入場演出・スクロール表示・桜エフェクトをすべて有効に',
+  'settings.motionLevel.subtleHint': '入場と遷移のみ。本文の表示演出と桜は無効',
+  'settings.motionLevel.reducedHint': '必要な操作フィードバックのみ',
+  'settings.motionLevel.systemReduced': 'システムで「視差効果を減らす」が有効なため、常に「減らす」として扱います',
+  'settings.wave': 'カバーの波',
+  'settings.reset': 'デフォルトにリセット',
+  'settings.waveDisabledByReducedMotion': 'モーションが「減らす」の間は使用できません',
+  'settings.invalidNumber': '正の数を入力してください',
 
   // ── お知らせ ────────────────────────────────────────────
   'announcement.title': 'お知らせ',
@@ -237,8 +347,8 @@ export const uiStrings: UIStrings = {
 
   // ── 暗号化されたブロック ─────────────────────────────────────────
   'encrypted.locked': '暗号化されたコンテンツ',
-  'encrypted.placeholder': 'パスワードを入力でロックを解除',
-  'encrypted.submit': 'ロックを解除',
+  'encrypted.placeholder': 'パスワードを入力で解除',
+  'encrypted.submit': '解除',
   'encrypted.incorrect': 'パスワードが間違っています',
 
   // ── 暗号化された投稿 ─────────────────────────────────────────
@@ -264,15 +374,23 @@ export const uiStrings: UIStrings = {
   'series.latestPost': '最新',
   'series.viewAll': 'すべて表示',
   'series.postCount': '{count}件の投稿',
+  'series.position': '{total} 本中 {current} 本目',
   'series.noPosts': 'このシリーズには投稿がありません',
   'series.rss': 'RSSフィード',
   'series.chromeExtension': 'Chrome拡張機能',
   'series.docs': 'ドキュメント',
+  'series.issues': '号',
+  'series.latestIssue': '最新号',
+  'series.readIssue': 'この号を読む',
 
   // ── ホーム情報 ───────────────────────────────────────────────
   'homeInfo.articles': '記事',
   'homeInfo.categories': 'カテゴリー',
   'homeInfo.tags': 'タグ',
+  'homeInfo.greetingMorning': 'おはよう！',
+  'homeInfo.greetingAfternoon': 'こんにちは！',
+  'homeInfo.greetingEvening': 'こんばんは！',
+  'homeInfo.greetingNight': '夜更かしはほどほどに',
 
   // ── ドロワー ──────────────────────────────────────────────────
   'drawer.navMenu': 'ナビゲーションメニュー',
@@ -301,11 +419,15 @@ export const uiStrings: UIStrings = {
 
   // ── 目次のコンテンツ ───────────────────────────────────────
   'toc.title': '目次',
+  'toc.sectionProgress': 'この節の読書進捗',
   'toc.expand': '目次のコンテンツを展開',
   'toc.empty': '見出しはありません',
 
   // ── 埋め込み ─────────────────────────────────────────────────
   'embed.loadingTweet': 'ポストを読み込み中',
+
+  // ── Content ───────────────────────────────────────────────
+  'content.revealSpoiler': '隠された内容を表示',
 
   // ── 検索ショートカット ───────────────────────────────────────
   'search.searchShortcut': '検索 ({shortcut})',
@@ -320,6 +442,8 @@ export const uiStrings: UIStrings = {
 
   // ── コメント ────────────────────────────────────────────────
   'comment.prompt': '気に入ったならばコメントを残してくださいね～',
+  'comment.error': 'コメントの読み込みに失敗しました。ページを再読み込みしてください。',
+  'comment.retry': '再読み込み',
 
   // ── Bangumi (Bangumiは日本語で提供されてないのでざっくりとした内容にしています) ──────
   'bangumi.title': 'オタ活の記録',
@@ -339,4 +463,67 @@ export const uiStrings: UIStrings = {
   'bangumi.noItems': 'コレクションがありません',
   'bangumi.error': '読み込みに失敗しました。もう一度お試しください。',
   'bangumi.retry': '再試行',
+
+  // ── Moments ────────────────────────────────────────────────
+  'nav.moments': 'つぶやき',
+  'moments.title': 'つぶやき',
+  'moments.description': '公開チャンネルの日々のメッセージ',
+  'moments.channels': 'つぶやきチャンネル',
+  'moments.search': 'つぶやきを検索',
+  'moments.searchForm': 'つぶやきの内容を検索',
+  'moments.searchQuery': '検索キーワード',
+  'moments.searchPlaceholder': '3文字以上入力してください',
+  'moments.searchEmpty': 'キーワードを入力して、公開チャンネルのメッセージを検索',
+  'moments.searchHint': 'Unicode文字を3文字以上入力してください',
+  'moments.searchTooLong': '検索キーワードはUnicode文字で200文字以内にしてください',
+  'moments.channel': 'チャンネル',
+  'moments.allChannels': 'すべてのチャンネル',
+  'moments.sort': '並び順',
+  'moments.relevance': '関連度',
+  'moments.newest': '新着順',
+  'moments.searchResults': '検索結果',
+  'moments.noResults': '一致するつぶやきはありません',
+  'moments.clearSearch': '検索条件をクリア',
+  'moments.updated': '更新済み',
+  'moments.permalink': '固定リンク',
+  'moments.copyLink': 'リンクをコピー',
+  'moments.copyFailed': 'コピーできませんでした。URLを手動でコピーしてください。',
+  'moments.viewSource': '元のメッセージを見る',
+  'moments.emptyMessage': '空のメッセージ',
+  'moments.mediaMessage': 'メディアメッセージ',
+  'moments.expand': '全文を表示',
+  'moments.collapse': '折りたたむ',
+  'moments.mediaProcessing': 'メディアを処理中',
+  'moments.mediaUnavailable': 'メディアを利用できません',
+  'moments.image': '画像',
+  'moments.video': '動画',
+  'moments.audio': '音声',
+  'moments.document': 'ファイル',
+  'moments.openDocument': 'ファイルを開く',
+  'moments.mediaMore': 'ほかに{count}件のメディア',
+  'moments.loadEarlier': '以前の内容を読み込む',
+  'moments.loadingEarlier': '以前の内容を読み込んでいます',
+  'moments.loadedEarlier': '以前の内容を読み込みました',
+  'moments.allLoaded': 'すべての内容を読み込みました',
+  'moments.loadEarlierFailed': '読み込めませんでした。もう一度お試しください。',
+  'moments.back': '戻る',
+  'moments.pagination': 'つぶやきのページ移動',
+  'moments.newer': '新しいつぶやき',
+  'moments.older': '以前のつぶやき',
+  'moments.contextNavigation': '前後のつぶやき',
+  'moments.tags': 'タグ',
+  'moments.emptyChannels': '表示できるチャンネルがありません',
+  'moments.emptyChannel': 'このチャンネルにはまだメッセージがありません',
+  'moments.notFound': 'つぶやきが見つかりません',
+  'moments.notFoundDescription': 'リンクが古いか、このチャンネルのメッセージではありません。',
+  'moments.rateLimited': 'リクエストが多すぎます',
+  'moments.rateLimitedDescription': 'サービスが一時的にリクエストを制限しています。しばらくしてから再試行してください。',
+  'moments.unavailable': 'つぶやきを一時的に利用できません',
+  'moments.unavailableDescription': '動的コンテンツサービスに接続できません。ブログ記事は引き続き閲覧できます。',
+  'moments.retry': '再試行',
+  'moments.backToIndex': 'つぶやきに戻る',
+  'moments.cacheNotice': '内容は最大5分遅れる場合があります',
+  'moments.rss': 'RSSフィード',
+  'moments.globalRss': 'すべてのつぶやきを購読',
+  'moments.channelRss': 'このチャンネルを購読',
 };

@@ -5,46 +5,66 @@
  */
 
 import { ErrorBoundary, ErrorFallback } from '@components/common';
-import { useEffect, useState } from 'react';
+import { lazy, type RefObject, Suspense, useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import TweetEmbed from './TweetEmbed';
+
+const TweetEmbed = lazy(() => import('./TweetEmbed'));
 
 interface TweetPlaceholder {
   element: Element;
   tweetId: string;
+  sourceUrl: string;
 }
 
-export function EmbedHydrator() {
+export function EmbedHydrator({ containerRef }: { containerRef?: RefObject<HTMLElement | null> } = {}) {
   const [tweetPlaceholders, setTweetPlaceholders] = useState<TweetPlaceholder[]>([]);
 
   useEffect(() => {
     // Find all tweet embed placeholders
-    const tweetEmbeds = document.querySelectorAll('[data-tweet-embed]');
+    const tweetEmbeds = (containerRef?.current ?? document).querySelectorAll('[data-tweet-embed]');
     const placeholders: TweetPlaceholder[] = [];
 
     tweetEmbeds.forEach((element) => {
       const tweetId = element.getAttribute('data-tweet-id');
       if (!tweetId) return;
+      const sourceUrl = element.getAttribute('data-url') || `https://x.com/i/status/${tweetId}`;
 
       // Check if already hydrated
       if (element.getAttribute('data-hydrated') === 'true') return;
 
-      placeholders.push({ element, tweetId });
+      placeholders.push({ element, sourceUrl, tweetId });
 
       // Mark as hydrated
       element.setAttribute('data-hydrated', 'true');
     });
 
     setTweetPlaceholders(placeholders);
-  }, []);
+  }, [containerRef]);
 
   // Render tweets using portals instead of creating new roots
   return (
     <>
-      {tweetPlaceholders.map(({ element, tweetId }) =>
+      {tweetPlaceholders.map(({ element, sourceUrl, tweetId }) =>
         createPortal(
-          <ErrorBoundary fallbackRender={(props) => <ErrorFallback {...props} title="TweetEmbed Error" />}>
-            <TweetEmbed tweetId={tweetId} />
+          <ErrorBoundary
+            fallbackRender={(props) => (
+              <ErrorFallback
+                {...props}
+                resetErrorBoundary={() => window.location.reload()}
+                title="TweetEmbed Error"
+                sourceUrl={sourceUrl}
+              />
+            )}
+          >
+            <Suspense
+              fallback={
+                <a href={sourceUrl} target="_blank" rel="noopener noreferrer">
+                  {sourceUrl}
+                </a>
+              }
+            >
+              <TweetEmbed element={element} sourceUrl={sourceUrl} tweetId={tweetId} />
+            </Suspense>
           </ErrorBoundary>,
           element,
         ),
